@@ -1,0 +1,19 @@
+{
+  "name": "japanese-tutor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Japanese Tutor: kana first, no romaji, grammar, sentence reviews, listening and a daily diary.",
+  "scripts": {
+    "sync": "npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/browser": "^9.0.0",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/preferences": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1"
+  }
+}

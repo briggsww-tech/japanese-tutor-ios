@@ -1,0 +1,14 @@
+{
+	"appId": "com.briggsww.japanesetutor",
+	"appName": "Japanese Tutor",
+	"webDir": "www",
+	"ios": {
+		"contentInset": "never",
+		"backgroundColor": "#eef0f2",
+		"scrollEnabled": true
+	},
+	"packageClassList": [
+		"CAPBrowserPlugin",
+		"PreferencesPlugin"
+	]
+}

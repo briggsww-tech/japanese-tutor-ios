@@ -1,0 +1,59 @@
+# Builds the iPhone app on Codemagic's Macs, signs it with your Apple Developer account,
+# and uploads it to App Store Connect / TestFlight. Start a build from the Codemagic dashboard.
+#
+# One-time setup (see APP_STORE_GUIDE.md): create an environment variable group named
+# "app_store" in Codemagic with these four secure variables:
+#   APP_STORE_CONNECT_ISSUER_ID       - Issuer ID from App Store Connect > Users and Access > Integrations
+#   APP_STORE_CONNECT_KEY_IDENTIFIER  - Key ID of your App Store Connect API key
+#   APP_STORE_CONNECT_PRIVATE_KEY     - full contents of the downloaded AuthKey_XXXX.p8 file
+#   CERTIFICATE_PRIVATE_KEY           - the signing key made by tools/make-signing-key.bat
+
+workflows:
+  ios-app-store:
+    name: iOS App Store build
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      groups:
+        - app_store
+      vars:
+        BUNDLE_ID: "com.briggsww.japanesetutor"
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_SCHEME: "App"
+      xcode: latest
+    triggering:
+      events: []        # builds start only when you press "Start new build"
+    scripts:
+      - name: Install packages
+        script: npm ci
+      - name: Copy the app's web files into the iOS project
+        script: |
+          # Capacitor's command-line tool needs Node 24; npx fetches it if the Mac has an older Node.
+          npx -y node@24 node_modules/.bin/cap sync ios
+          ls ios/App/App/public/index.html
+      - name: Set up code signing (creates the certificate and profile if they don't exist yet)
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+          keychain add-certificates
+          xcode-project use-profiles --project "$XCODE_PROJECT"
+      - name: Set the build number
+        script: |
+          cd ios/App
+          agvtool new-version -all $((BUILD_NUMBER + 1))
+      - name: Build the signed app
+        script: |
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true
