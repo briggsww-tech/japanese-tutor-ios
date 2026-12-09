@@ -13,7 +13,7 @@ Apple needs a public Support URL and Privacy Policy URL. They live in this repo'
 1. On GitHub, open this repository → **Settings** → **Pages**.
 2. Source: **Deploy from a branch**. Branch: **main**, folder: **/docs**. Save.
 3. After a minute, your pages are at
-   `https://GITHUB_USERNAME.github.io/japanese-tutor-ios/` and `.../privacy.html`.
+   `https://briggsww-tech.github.io/japanese-tutor-ios/` and `.../privacy.html`.
 
 (GitHub Pages on a free account needs the repository to be **public**. The repo contains no secrets.)
 

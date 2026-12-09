@@ -50,8 +50,8 @@ japanese,hiragana,katakana,kana,nihongo,jlpt,grammar,flashcards,srs,beginner,wri
 Primary: Education · Secondary: Reference
 
 ## URLs
-Support URL:        https://GITHUB_USERNAME.github.io/japanese-tutor-ios/
-Privacy Policy URL: https://GITHUB_USERNAME.github.io/japanese-tutor-ios/privacy.html
+Support URL:        https://briggsww-tech.github.io/japanese-tutor-ios/
+Privacy Policy URL: https://briggsww-tech.github.io/japanese-tutor-ios/privacy.html
 
 ## Price
 Free
